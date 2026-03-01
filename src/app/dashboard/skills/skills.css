@@ -1,0 +1,29 @@
+input.ng-invalid.ng-touched {
+    border: solid 1px red
+}
+
+.msg {
+ color: red;
+ font-size: small;
+}
+
+.show {
+    display: block;
+}
+
+.dontShow {
+    display: none;
+}
+
+.submitted {
+    color: green;
+    font-size: medium;
+}
+
+button {
+    max-width: 100px;
+}
+
+input {
+    max-width: 200px;
+}

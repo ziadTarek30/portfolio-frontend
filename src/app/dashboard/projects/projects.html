@@ -1,0 +1,50 @@
+ <section id="projects">
+    <div class="projects-inner">
+      <div class="projects-header">
+        <div>
+          <p class="section-label">Work</p>
+          <h2 class="projects-heading">Selected Projects</h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Featured -->
+         @for (project of projects; track project) {
+           <div class="project-card featured">
+             <div>
+               <p class="project-num">{{ $index+1 }}</p>
+               <p class="project-type">{{ project.type }}</p>
+               <h3 class="project-title">{{ project.title }}</h3>
+               <p class="project-desc">{{ project.description }}.</p>
+               <div class="project-stack">
+                @for (stack of project.stack; track stack) {
+                  <span class="tag">{{stack}}</span>
+
+                }
+               </div>
+               <div class="project-links" style="margin-top:2rem">
+                 <a [href]="project.githubUrl" class="project-link" target="_blank">GitHub</a>
+               </div>
+             </div>
+             @if (project.imageUrl) {
+               <div class="project-img">
+                 <span class="project-img-label"><img id="project-image" [src]="'http://localhost:3000/api/projects/uploads/' + project.imageUrl" ></span>
+               </div>
+             }
+           </div>
+           <button (click)="removeProject(project._id)">remove project</button>
+          }
+      </div>
+      Add Project: <br>
+      title: <input type="text" name="title" #title>
+      type: <input type="text" name="type" #type>
+      description: <input type="text" name="desc" #desc>
+      imageUrl: <input type="text" name="imageUrl" #imageUrl>
+      stack: <input type="text" name="stack" #stack placeholder="node mongodb">
+      githubUrl: <input type="text" name="githubUrl" #githubUrl>
+      <button (click)="addProject(title.value, type.value, desc.value, stack.value, imageUrl.value, githubUrl.value)">Add project</button>
+      <div class="dontShow">heelo</div>
+      <!-- <div [ngClass]="{'show': added, 'dontShow': !added}"> -->
+      <!-- </div> -->
+    </div>
+  </section>

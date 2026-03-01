@@ -1,0 +1,92 @@
+ <section id="skills">
+    <div class="skills-inner">
+      <div class="skills-header">
+        <div>
+          <p class="section-label">Expertise</p>
+          <h2 class="skills-heading">Tools &amp; Technologies</h2>
+        </div>
+        <p class="skills-note">Continuously learning and expanding the stack</p>
+      </div>
+
+      <!--<div class="skills-grid">
+        <div class="skill-card">
+          <p class="skill-card-label">01 / Frontend</p>
+          <h3 class="skill-card-title">Interfaces</h3>
+          <div class="skill-tags">
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Tailwind</span>
+            <span class="tag">Framer Motion</span>
+            <span class="tag">GSAP</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <p class="skill-card-label">02 / Backend</p>
+          <h3 class="skill-card-title">Systems</h3>
+          <div class="skill-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Python</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Redis</span>
+            <span class="tag">GraphQL</span>
+            <span class="tag">REST</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <p class="skill-card-label">03 / Tooling</p>
+          <h3 class="skill-card-title">Workflow</h3>
+          <div class="skill-tags">
+            <span class="tag">Docker</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Git</span>
+            <span class="tag">Vercel</span>
+            <span class="tag">Figma</span>
+            <span class="tag">CI/CD</span>
+          </div>
+        </div>
+      </div> -->
+      <div class="skill-bars">
+      @for (skill of skills; track skill) {
+        <div class="skill-bar-row">
+          <span class="skill-bar-name">{{skill.name}}</span>
+          <div class="skill-bar-track"><div class="skill-bar-fill" [style]="'width:' + skill.percent + '%'"></div></div>
+          <span class="skill-bar-pct">{{ skill.percent }}%</span>
+          <button (click)="removeSkill(skill._id!)">remove skill</button>
+        </div>
+        Update Skill: <br>
+        <form [formGroup]="updateForm" (ngSubmit)="updateSkill(skill._id!)">
+        name: <input type="text" formControlName="name">
+        percent: <input type="number" formControlName="percent">
+        <div class="msg" *ngIf="form.get('percent')!.invalid && form.get('percent')!.touched">
+            <p *ngIf="form.get('percent')!.errors?.['min'] || form.get('percent')!.errors?.['max']">
+                percent must be greater than 0 and less than 100
+            </p>
+          </div>
+        <button type="submit">Update skill</button>
+        </form>
+
+      }
+      Add skill: <br>
+        <form [formGroup]="form" (ngSubmit)="addSkill()">
+          <input type="text" name="name" id="name" formControlName="name">
+          <div class="msg" *ngIf="form.get('name')!.invalid && form.get('name')!.touched">
+            <p *ngIf="form.get('name')!.errors?.['required']">
+              Name is required
+            </p>
+          </div>
+          <input type="number" name="percent" id="percent" formControlName="percent">  
+          <div class="msg" *ngIf="form.get('percent')!.invalid && form.get('percent')!.touched">
+            <p *ngIf="form.get('percent')!.errors?.['required']">
+              percent is required
+            </p>
+            <p *ngIf="form.get('percent')!.errors?.['min'] || form.get('percent')!.errors?.['max']">
+              percent must be greater than 0 and less than 100
+            </p>
+          </div>
+          <button type="submit">Add Skill</button> 
+        </form>
+      
+      </div>
+    </div>
+  </section>

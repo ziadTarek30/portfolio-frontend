@@ -1,0 +1,76 @@
+<section id="contact">
+    <div class="contact-inner">
+      <div>
+        <p class="section-label">Contact</p>
+        <h2 class="contact-heading">Let's build something <em>great</em></h2>
+        <p class="contact-sub">Whether you have a project in mind or just want to talk shop — my inbox is open. I typically respond within 24 hours.</p>
+        <div class="contact-links">
+          <a href="mailto:ziadghonim621@gmail.com" class="contact-item">
+            <span class="contact-item-icon">✉</span>
+            ziadghonim621@gmail.com
+          </a>
+          <a href="https://github.com/ziadTarek30" class="contact-item" target="_blank">
+            <span class="contact-item-icon">⌥</span>
+            github.com/ziadTarek30
+          </a>
+          <a href="https://linkedin.com/ziad-tarek-ghonim" class="contact-item" target="_blank">
+            <span class="contact-item-icon">⊞</span>
+            linkedin.com/in/ziad-tarek-ghonim
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" (ngSubmit)="onSubmit()" [formGroup]="myForm">
+        <div class="form-group">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-control" id="name" type="text" placeholder="Jane Smith" formControlName="name" />
+          <div class="msg" *ngIf="myForm.get('name')!.invalid && myForm.get('name')!.touched">
+            <p *ngIf="myForm.get('name')!.errors?.['required']">
+              Name is required
+            </p>
+            <p *ngIf="myForm.get('name')!.errors?.['maxlength']">
+              Name has max length of 20
+            </p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-control" id="email" type="email" placeholder="jane@company.com" formControlName="email"/>
+          <div class="msg" *ngIf="myForm.get('email')!.invalid && myForm.get('email')!.touched">
+            <p *ngIf="myForm.get('email')!.errors?.['required']">
+              Email is required
+            </p>
+            <p *ngIf="myForm.get('email')!.errors?.['pattern']">
+              Email is invalid
+            </p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea formControlName="message" class="form-control" id="message" rows="5" placeholder="Tell me about your project..."></textarea>
+          <div class="msg" *ngIf="myForm.get('message')!.invalid && myForm.get('message')!.touched">
+            <p *ngIf="myForm.get('message')!.errors?.['required']">
+              Message is required
+            </p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start; cursor:none;">Send Message</button>
+        <div [ngClass]="{'show': invalidForm, 'dontShow': !invalidForm}">
+          <p class="msg">
+            Please fill out the form with correct data
+          </p>
+        </div>
+        
+        @if (contactSubmitted) {
+          <p class="submitted">
+            Contact submitted
+          </p>
+
+        }
+        @else {
+          <p></p>
+        }
+  
+      </form>
+    </div>
+  </section>

@@ -1,0 +1,17 @@
+.msg {
+ color: red;
+ font-size: small;
+}
+
+.show {
+    display: block;
+}
+
+.dontShow {
+    display: none;
+}
+
+.submitted {
+    color: green;
+    font-size: medium;
+}
